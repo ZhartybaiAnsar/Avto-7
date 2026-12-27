@@ -1,0 +1,6 @@
+{% load static %}
+{% if url %}
+  <a class="text-link" href="{{ url }}">{{ label }} <svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#right"></use></svg></a>
+{% else %}
+  <button type="submit" class="action">{{ label }} <svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#right"></use></svg></button>
+{% endif %}

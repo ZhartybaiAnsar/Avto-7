@@ -1,0 +1,22 @@
+{% load static %}
+<article class="car-container" data-car="{{ item.id }}" data-name="{{ item.brand }} {{ item.model }}" data-city="{{ item.city }}" data-price="{{ item.price|stringformat:'d' }}" data-start="{{ start }}" data-end="{{ end }}" data-spec="{{ item.year }} · {{ item.gearbox }} · {{ item.seats }} орын">
+  <div class="car-card">
+    <img class="car-photo" src="{% static 'images/' %}{{ item.image }}.jpg" alt="{{ item.brand }} {{ item.model }} көлігінің алдыңғы және бүйір көрінісі" width="1024" height="512" loading="lazy">
+    <div class="car-body">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <{{ heading }} class="text-h2 font-bold tracking-tight">{{ item.brand }} {{ item.model }}</{{ heading }}>
+        {% include "components/badge.html" with label="Бос" only %}
+      </div>
+      <ul class="car-meta" aria-label="Көліктің сипаттамалары">
+        <li><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#cal"></use></svg> {{ item.year }}</li>
+        <li><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#gear"></use></svg> {{ item.gearbox }}</li>
+        <li><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#people"></use></svg> {{ item.seats }} орын</li>
+        {% if show_city %}<li><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#pin"></use></svg> {{ item.city }}</li>{% endif %}
+      </ul>
+      <div class="price-row">
+        <p><strong class="text-h2 tracking-tight">{{ item.daily_rate }} ₸</strong> <span class="text-caption text-muted">/ тәулік</span></p>
+        <button type="button" class="card-arrow" data-details aria-label="{{ item.brand }} {{ item.model }}, {{ item.city }} — толығырақ"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#right"></use></svg></button>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#096649">
+  <title>{% block title %}{% endblock %} — Safar</title>
+  <link rel="icon" href="{% static 'images/mark.svg' %}" type="image/svg+xml">
+  <script src="{% static 'js/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body class="flex min-h-screen flex-col bg-bg font-sans text-fg">
+  <a class="skip-link" href="#main">Мазмұнға өту</a>
+  {% include "partials/navbar.html" %}
+  <main id="main" tabindex="-1" class="shell grow">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  <dialog id="car-dialog" aria-labelledby="car-title" class="panel">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="car-title" class="text-h2 font-bold"></h2>
+      <button type="button" data-close class="icon-button" aria-label="Жабу"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#close"></use></svg></button>
+    </div>
+    <p id="car-spec" class="mt-2 text-muted"></p>
+    <dl class="summary">
+      <div><dt>Алу күні</dt><dd id="car-start"></dd></div>
+      <div><dt>Қайтару күні</dt><dd id="car-end"></dd></div>
+      <div><dt>Тәуліктік баға</dt><dd id="car-rate"></dd></div>
+      <div><dt id="total-label">Жалпы құны</dt><dd id="car-total"></dd></div>
+    </dl>
+    <p id="booking-note" role="status" class="mb-3 text-muted"></p>
+    <button id="reserve" type="button" class="action w-full">Брондау</button>
+  </dialog>
+  <dialog id="orders-dialog" aria-labelledby="orders-title" class="panel">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="orders-title" class="text-h2 font-bold">Менің брондарым</h2>
+      <button type="button" data-close class="icon-button" aria-label="Жабу"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#close"></use></svg></button>
+    </div>
+    <div id="orders" class="mt-4"></div>
+    <p role="status" id="order-status" class="mt-2 text-muted"></p>
+  </dialog>
+</body>
+</html>

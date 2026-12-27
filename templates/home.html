@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Басты бет{% endblock %}
+{% block content %}
+<section class="mt-4 md:mt-7" aria-labelledby="hero-title">
+  <div class="hero">
+    <picture>
+      <source media="(max-width: 767px)" srcset="{% static 'images/heroM.jpg' %}">
+      <img src="{% static 'images/heroD.jpg' %}" alt="Бурабай көлінің жағасындағы ақ Toyota RAV4" width="2020" height="654" fetchpriority="high">
+    </picture>
+    <div class="hero-copy">
+      <p class="route">Астана → Бурабай</p>
+      <h1 id="hero-title">Бурабайға<br>отбасымен</h1>
+      <p class="mt-5 hidden md:block">Сапарға ыңғайлы көлікті таңдаңыз.</p>
+    </div>
+  </div>
+  <form action="{% url 'fleet' %}" method="get" class="trip-panel hero-form" aria-label="Көлік іздеу">
+    {% include "partials/trip_fields.html" %}
+    {% include "components/button.html" with label="Автопаркті көру" only %}
+  </form>
+</section>
+<section aria-labelledby="featured" class="mt-9 md:mt-10">
+  <div class="section-heading">
+    <h2 id="featured">Таңдаулы көліктер</h2>
+    {% url 'fleet' as fleet_url %}
+    {% include "components/button.html" with label="Барлығы" url=fleet_url only %}
+  </div>
+  <div class="fleet-grid grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+    {% for car in cars %}{% include "components/card.html" with item=car heading="h3" %}{% endfor %}
+  </div>
+</section>
+{% endblock %}

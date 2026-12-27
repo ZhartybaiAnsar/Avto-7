@@ -1,0 +1,26 @@
+{% load static %}
+<div class="trip-fields">
+  <label class="trip-field city-field">
+    <span>Көлікті алу қаласы</span>
+    <span class="control-line"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#pin"></use></svg>
+      <select name="city" id="city" aria-label="Көлікті алу қаласы">
+        <option value="">Барлық қалалар</option>
+        {% for name in cities %}<option value="{{ name }}" {% if city == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </span>
+  </label>
+  <label class="trip-field">
+    <span>Алу күні</span>
+    <span class="control-line"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#cal"></use></svg>
+      <span class="date-label" aria-hidden="true"></span>
+      <input id="start" name="start" type="date" value="{{ start }}" min="{{ today }}" required>
+    </span>
+  </label>
+  <label class="trip-field">
+    <span>Қайтару күні</span>
+    <span class="control-line"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#cal"></use></svg>
+      <span class="date-label" aria-hidden="true"></span>
+      <input id="end" name="end" type="date" value="{{ end }}" min="{{ today }}" required>
+    </span>
+  </label>
+</div>

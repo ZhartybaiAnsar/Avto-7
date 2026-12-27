@@ -1,0 +1,20 @@
+{% load static %}
+<header class="border-b border-border bg-surface">
+  <div class="shell topbar">
+    <a href="{% url 'home' %}" class="brand" aria-label="Safar — басты бет">
+      <img src="{% static 'images/mark.svg' %}" alt="" width="36" height="36">Safar
+    </a>
+    <button type="button" id="theme" class="icon-button mode-button" aria-label="Қараңғы режим" aria-pressed="false">
+      <span class="dark:hidden"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#moon"></use></svg></span>
+      <span class="hidden dark:inline"><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#sun"></use></svg></span>
+    </button>
+    <button type="button" id="burger" class="icon-button menu-button md:hidden" aria-label="Мәзір" aria-controls="navigation" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#menu"></use></svg>
+    </button>
+    <nav id="navigation" aria-label="Негізгі мәзір">
+      <a class="nav-item" href="{% url 'home' %}" {% if request.resolver_match.url_name == "home" %}aria-current="page"{% endif %}>Басты бет</a>
+      <a class="nav-item" href="{% url 'fleet' %}" {% if request.resolver_match.url_name == "fleet" %}aria-current="page"{% endif %}>Автопарк</a>
+      <button class="nav-item orders-button" type="button" data-orders><svg class="icon" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#book"></use></svg> Менің брондарым</button>
+    </nav>
+  </div>
+</header>
